@@ -11,18 +11,18 @@
 //   Lines starting with // are notes like this one and are not shown.
 //   tips section: one line per tip, "name: text". The name links it to a word on the page; keep names as they are.
 //
-// Numbers in the scenarios, slider-notes, ice-rules and equations sections describe the code.
+// Numbers in the scenarios, slider-notes, ice-rules, and equations sections describe the code.
 // Changing them here does not change the model.
 
 === intro ===
 Geological records suggest that the Earth was completely or almost completely glaciated at least three times, all in the Proterozoic. Since then, ice has never again reached the tropics. What controls glaciation, and how can the Earth ice over?
 
-This model calculates how much sunlight land, ocean and ice absorb or reflect at each latitude. It includes two feedbacks:
+This model calculates how much sunlight land, ocean, and ice absorb or reflect at each latitude. It includes two feedbacks:
 
 - **Ice–albedo (positive):** more ice → more sunlight reflected → cooler → more ice.
 - **Carbon cycle (negative):** volcanoes add CO₂, which strengthens the greenhouse effect; silicate weathering removes it, faster when warm.
 
-Change the Sun, CO₂, volcanic rate or continents and watch the ice line respond over time. Drag on the map to redraw coastlines.
+Change the Sun, CO₂, volcanic rate, or continents and watch the ice line respond over time. Drag on the map to redraw coastlines.
 
 Could Earth ice over again today? The Sun is about 6% brighter now than it was 700 million years ago. Try it for yourself.
 
@@ -109,7 +109,7 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 
 ## Limitations
 
-- No seasons, rainfall, sea-ice motion or ocean circulation.
+- No seasons, rainfall, sea-ice motion, or ocean circulation.
 - Only the land fraction in each band matters, not continent shape or longitude.
 - The ocean stores ~100× less carbon than the real ocean, so CO₂ adjusts in ~10 kyr rather than hundreds of kyr.
 
