@@ -84,7 +84,9 @@
   .readouts .v { font-family: Menlo, Consolas, monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
   .eqs { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 0.5rem; column-width: 34em; column-gap: 2.5rem; }
   .eqs p, .eqs li { font-size: 0.9rem; }
-  .eqs h2 { break-after: avoid; } .eqs h2:first-child { margin-top: 0.4rem; }
+  .eqs h2 { column-span: all; font-size: 1.35rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0.6rem 0 0.2rem; }
+  .eqs h3 { font-size: 1.05rem; color: var(--ink); margin: 1.4rem 0 0.35rem; break-after: avoid; }
+  .eqs .blk { break-inside: avoid; } .eqs .blk:first-of-type h3 { margin-top: 0.8rem; }
   .eqs ul { padding-left: 1.1rem; margin: 0.3rem 0; } .eqs li { margin: 0.25rem 0; break-inside: avoid; }
   .eqs mjx-container[display="true"] { break-inside: avoid; }
   .legend { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.8rem; margin-top: 0.3rem; }
@@ -863,7 +865,8 @@
       chunk.split('\n').forEach(line => {
         if (/^- /.test(line)) { if (!list) { list = []; out.push(list); } list.push(line.slice(2)); return; }
         list = null;
-        if (/^## /.test(line)) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
+        if (/^### /.test(line)) out.push('<h3>' + inline(line.slice(4)) + '</h3>');
+        else if (/^## /.test(line)) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
         else if (/^\\\[/.test(line.trim())) out.push(esc(line));
         else if (line.trim()) out.push('<p>' + inline(line) + '</p>');
       });
@@ -881,7 +884,8 @@
     document.querySelectorAll('[data-text]').forEach(el => {
       const t = (sec[el.dataset.text] || []).join('\n').trim();
       if (el.tagName === 'UL') el.innerHTML = t.split('\n').filter(l => /^- /.test(l)).map(l => '<li>' + inline(l.slice(2)) + '</li>').join('');
-      else if (el.tagName === 'SECTION' || el.tagName === 'DIV' || el.tagName === 'ASIDE') el.innerHTML = blocks(t);
+      else if (el.tagName === 'SECTION') el.innerHTML = blocks(t).split(/(?=<h3>)/).map((b, i) => i ? '<div class="blk">' + b + '</div>' : b).join('');   // keep each subsection in one column
+      else if (el.tagName === 'DIV' || el.tagName === 'ASIDE') el.innerHTML = blocks(t);
       else el.innerHTML = inline(t.replace(/\s*\n\s*/g, ' '));
     });
     setupTips(sec.tips || []);

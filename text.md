@@ -5,6 +5,7 @@
 //   === name ===     starts a section; do not rename or delete these lines.
 //   blank line       new paragraph
 //   ## Heading       heading
+//   ### Heading      subheading
 //   - item           bullet point (in a list section, each "- " line is one item)
 //   **bold**  *italic*   [link text](https://...)   [word](tip:name) = word with the tip called name
 //   $x_i$            inline math (LaTeX);  \[ ... \]  on its own line = displayed equation
@@ -54,7 +55,9 @@ Coastline editor. Bands drawn with height proportional to area; land on the left
 Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and dissolved in the ocean in atmospheric-ppm equivalent (blue, dashed), right axis, log scale.
 
 === equations ===
-## Energy balance
+## Model details and sources
+
+### Energy balance
 
 - 90 latitude bands, 2° each; annual means (no seasons). Band $i$ has land fraction $f_i$ and temperature $T_i$; $x_i = \sin\varphi_i$.
 
@@ -72,7 +75,7 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 
 - $\ell_i$, $o_i$: ice-covered fractions of land and ocean in band $i$.
 
-## Carbon cycle
+### Carbon cycle
 
 - Volcanic CO₂: $V_0 = 0.044$ ppm yr⁻¹ (8 × 10¹² mol C yr⁻¹; within the 0.13–0.44 Gt CO₂ yr⁻¹ range of Gerlach 2011). Half is released under the sea. Model value.
 - Weathering: temperature e-folding 13.7 °C and CO₂ exponent 0.3 (Walker et al. 1981). Zero on ice-covered land.
@@ -85,7 +88,7 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 
 \[ \frac{dc}{dt} = 0.5\,V - W + E, \qquad \frac{dO}{dt} = 0.5\,V - E, \qquad E = \frac{O - 0.5\,c}{1.5}\,\frac{\text{contact}}{1000\ \text{yr}} \]
 
-## Neoproterozoic scenario
+### Neoproterozoic scenario
 
 - Sun 94%: luminosity at 700 Ma (Gough 1981).
 - Low-latitude supercontinent: Rodinia (Li et al. 2008).
@@ -93,26 +96,26 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 - Volcanism 0.5×: continental-arc minimum in the Cryogenian (McKenzie et al. 2016).
 - Sun and continents are from independent evidence. Volcanism and basalt are set at the ends of the plausible range: the model freezes only with both. With 1× volcanism, or with Franklin's 1.5% of basalt, it does not.
 
-## Paleoproterozoic (no preset)
+### Paleoproterozoic (no preset)
 
 - Sun 83%: luminosity at 2.4 Ga (Gough 1981).
 - Likely trigger: collapse of a methane greenhouse after the rise of atmospheric oxygen (Kopp et al. 2005). The model has no methane.
 
-## Model results
+### Model results
 
 - Freezes below ~190 ppm CO₂ (94% Sun, low-latitude supercontinent).
 - Thaws at ~0.24 bar CO₂. Published estimates: 0.1 to over 0.3 bar (Pierrehumbert et al. 2011).
 - Neoproterozoic scenario: frozen for ~16 Myr.
 - Warming per doubling of CO₂: ~1.9 °C. IPCC likely range: 2.5–4 °C (IPCC 2021).
 
-## Limitations
+### Limitations
 
 - No seasons, rainfall, sea-ice motion, or ocean circulation.
 - Only the land fraction in each band matters, not continent shape or longitude.
 - No orbital cycles or ice-sheet growth, so no Pleistocene ice ages. For those, see [Orbital cycles and ice ages](https://judithhubbard.github.io/iceages/).
 - The ocean stores ~100× less carbon than the real ocean, so CO₂ adjusts in ~10 kyr rather than hundreds of kyr.
 
-## References
+### References
 
 - Budyko, M. I. (1969). The effect of solar radiation variations on the climate of the Earth. *Tellus* 21, 611–619. [doi:10.3402/tellusa.v21i5.10109](https://doi.org/10.3402/tellusa.v21i5.10109)
 - Byrne, B. & Goldblatt, C. (2014). Radiative forcing at high concentrations of well-mixed greenhouse gases. *Geophysical Research Letters* 41, 152–160. [doi:10.1002/2013GL058456](https://doi.org/10.1002/2013GL058456)
