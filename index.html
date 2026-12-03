@@ -96,9 +96,28 @@
   .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
   .foot a { color: inherit; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.madeby { position: relative; font-size: 13px; color: #555; white-space: nowrap; }
+.madeby summary { cursor: pointer; list-style: none; font-weight: 400; }
+.madeby summary::-webkit-details-marker { display: none; }
+.madeby summary::after { content: " ▾"; }
+.madeby[open] summary::after { content: " ▴"; }
+.madeby nav { position: absolute; right: 0; top: 100%; margin-top: 6px; z-index: 30; display: flex; flex-direction: column; min-width: 220px; background: #fff; border: 1px solid #ccc; box-shadow: 0 3px 10px rgba(0,0,0,0.12); padding: 4px 0; }
+.madeby nav a { padding: 6px 14px; color: #000; text-decoration: none; }
+.madeby nav a:hover, .madeby nav a:focus-visible { background: #f0f0f0; }
 </style>
-
-<h1>Snowball Earth Model</h1>
+<header class="topbar">
+  <h1>Snowball Earth Model</h1>
+  <details class="madeby">
+    <summary>Made by Judith Hubbard</summary>
+    <nav>
+      <a href="https://earthquakeinsights.substack.com" data-ev="earthquake-insights">Earthquake Insights</a>
+      <a href="https://earthquakeinsights.com/unusual/" data-ev="unusual-earthquakes">Unusual earthquakes</a>
+      <a href="https://judithhubbard.github.io/iceages/" data-ev="iceages">Orbital cycles and ice ages</a>
+      <a href="https://statebilltracker.org" data-ev="state-bill-tracker">State Bill Tracker</a>
+    </nav>
+  </details>
+</header>
 <div class="introwrap">
   <div class="intro" data-text="intro"></div>
   <aside class="glac" data-text="glaciations"></aside>
@@ -186,9 +205,6 @@
 </div>
 
 <section class="eqs" data-text="equations"></section>
-<footer class="foot">
-  <span>Made by Judith Hubbard · <a href="https://earthquakeinsights.substack.com" data-ev="earthquake-insights">Earthquake Insights</a> · <a href="https://earthquakeinsights.com/unusual/" data-ev="unusual-earthquakes">Unusual earthquakes</a> · <a href="https://judithhubbard.github.io/iceages/" data-ev="iceages">Orbital cycles and ice ages</a> · <a href="https://statebilltracker.org" data-ev="state-bill-tracker">State Bill Tracker</a></span>
-</footer>
 
 <script>
 // Latitude-band energy balance model with land/ocean, ice-albedo feedback,
@@ -921,4 +937,9 @@
     if (el) el.textContent = 'The page text (text.md) could not be loaded. Open the page from the website, or run a local web server in this folder.';
   });
 })();
+</script>
+<script>
+// close the "Made by" menu when clicking elsewhere or pressing Esc
+document.addEventListener('click', e => { const d = document.querySelector('details.madeby'); if (d && d.open && !d.contains(e.target)) d.open = false; });
+document.addEventListener('keydown', e => { const d = document.querySelector('details.madeby'); if (e.key === 'Escape' && d) d.open = false; });
 </script>
