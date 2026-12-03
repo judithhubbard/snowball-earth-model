@@ -485,9 +485,9 @@
     resetHistory(); pushHistory(); prevIce = null; prevCO2 = null; prevT = null; autoDt = 1; lastT = null; draw();
   }
   document.querySelectorAll('[data-restart]').forEach(b => b.addEventListener('click', () => restart(b.dataset.restart)));
-  document.querySelectorAll('[data-scn]').forEach(b => b.addEventListener('click', () => {
+  function setScenario(scn) {
     settingScenario = true;
-    if (b.dataset.scn === 'modern') {
+    if (scn === 'modern') {
       setRange('solar', 100); setRange('volc', 0); setRange('basalt', 0); st.land = M.PRESETS.modern.slice(); layoutMask = MODERN_MASK;
       setRange('co2', Math.log10(420));
     } else {
@@ -495,9 +495,10 @@
       setRange('co2', Math.log10(420));
     }
     settingScenario = false;
-    mark('data-scn', b.dataset.scn); mark('data-preset', b.dataset.scn === 'modern' ? 'modern' : 'lowlat');
+    mark('data-scn', scn); mark('data-preset', scn === 'modern' ? 'modern' : 'lowlat');
     restart('caps');
-  }));
+  }
+  document.querySelectorAll('[data-scn]').forEach(b => b.addEventListener('click', () => setScenario(b.dataset.scn)));
 
   $('btnRun').addEventListener('click', () => { running = !running; $('btnRun').textContent = running ? 'Pause' : 'Run'; if (running) requestAnimationFrame(frame); });
 
@@ -807,12 +808,11 @@
       if (d.iceArea >= 0.99) ice = 'Fully frozen';
       if (d.iceArea <= 0.005) ice = 'Ice-free';
     }
-    if (prevCO2 !== null) {
-      const r = st.co2 / prevCO2;
-      co2 = r > 1.002 ? ' · CO₂ rising (volcanoes > weathering)' : r < 0.998 ? ' · CO₂ falling (weathering > volcanoes)' : ' · CO₂ in balance';
-    }
+    // CO₂ trend from the fluxes, not frame-to-frame change (the adaptive step can make one frame's change tiny)
+    const wv = d.V > 0 ? d.W / d.V : (d.W > 0 ? Infinity : 1), balanced = Math.abs(wv - 1) < 0.02;
+    co2 = wv < 0.98 ? ' · CO₂ rising (volcanoes > weathering)' : wv > 1.02 ? ' · CO₂ falling (weathering > volcanoes)' : ' · CO₂ in balance';
     let msg = ice + co2;
-    if (prevIce !== null && prevT !== null && prevCO2 !== null && Math.abs(d.iceArea - prevIce) < 0.0005 && Math.abs(d.Tbar - prevT) < 0.01 && Math.abs(st.co2 / prevCO2 - 1) < 0.0005) {
+    if (prevIce !== null && prevT !== null && (balanced || d.iceArea >= 0.99) && Math.abs(d.iceArea - prevIce) < 0.0005 && Math.abs(d.Tbar - prevT) < 0.01) {
       msg = (d.iceArea >= 0.99 ? 'Fully frozen and in balance. ' : d.iceArea <= 0.005 ? 'Ice-free and in balance. ' : 'In balance. ')
           + 'Volcanic input equals weathering at ' + fmtCO2(st.co2) + '. Nothing will change until you move a slider or change the continents.'
           + (d.iceArea >= 0.99 ? ' A frozen planet reflects too much sunlight to thaw at this CO₂; it needs roughly 100,000–250,000 ppm (0.1–0.25 bar), depending on the Sun.' : '');
@@ -841,9 +841,9 @@
     rot += 0.4; drawGlobe(); drawMap(); drawTlat(); drawSeries(); drawPhase(); drawReadouts(); drawStatus();
   }
 
-  // initial: modern equilibrium
-  M.equilibrate(st, 300); resetHistory(); pushHistory(); draw();
-  mark('data-scn', 'modern'); mark('data-preset', 'modern');
+  // initial: modern equilibrium (calibration), then open on the Neoproterozoic scenario
+  M.equilibrate(st, 300); resetHistory(); pushHistory();
+  setScenario('neo');
   requestAnimationFrame(frame);
 })();
 </script>
