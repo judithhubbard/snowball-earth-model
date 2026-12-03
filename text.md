@@ -36,10 +36,8 @@ Change the Sun, CO₂, volcanic rate or continents and watch the ice line respon
 - **Neoproterozoic** — Sun 94% · CO₂ 420 ppm · volcanism 0.5× · basalt 7% · low-latitude supercontinent
 
 === slider-notes ===
-- CO₂ slider: override; the carbon cycle continues from there
-- Volcanism: CO₂ input, × today
-- Fresh basalt: weathers 8× faster than average crust. Known provinces: Franklin 1.5% of land, Siberian Traps 5%, CAMP 7%
-- Balance for modern Earth: 280 ppm
+- Modern Earth is in balance at 280 ppm
+- Flood basalt provinces: Franklin 1.5% of land, Siberian Traps 5%, CAMP 7%
 
 === ice-rules ===
 - Sea ice where annual mean T < −1 °C
