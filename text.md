@@ -36,6 +36,7 @@ Could Earth ice over again today? The Sun is about 6% brighter now than it was 7
 === scenarios ===
 - **Modern Earth** — Sun 100% · CO₂ 420 ppm · volcanism 1× · basalt 0% · modern continents
 - **Neoproterozoic** — Sun 94% · CO₂ 420 ppm · volcanism 0.5× · basalt 7% · low-latitude supercontinent
+- **Paleoproterozoic** (no preset) — Sun 83% · continents, CO₂ and outgassing poorly known · likely trigger: loss of a methane greenhouse as oxygen rose, ~2.4 Ga (not in this model)
 
 === caption-globe ===
 Modern continents are drawn from a coarse 10° map. For other layouts, the land in each band is drawn as one continent; only the fraction of each band that is land matters to the model.
@@ -91,6 +92,11 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 - Fresh basalt 7% of land: Franklin large igneous province, ~717 Ma, at the Sturtian onset (Macdonald et al. 2010); 7% is the size of the largest known province (CAMP).
 - Volcanism 0.5×: continental-arc minimum in the Cryogenian (McKenzie et al. 2016).
 
+## Paleoproterozoic (no preset)
+
+- Sun 83%: luminosity at 2.4 Ga (Gough 1981).
+- Likely trigger: collapse of a methane greenhouse after the rise of atmospheric oxygen (Kopp et al. 2005). The model has no methane.
+
 ## Model results
 
 - Freezes below ~190 ppm CO₂ (94% Sun, low-latitude supercontinent).
@@ -113,6 +119,7 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 - Gerlach, T. (2011). Volcanic versus anthropogenic carbon dioxide. *Eos* 92, 201–202. doi:10.1029/2011EO240001
 - Gough, D. O. (1981). Solar interior structure and luminosity variations. *Solar Physics* 74, 21–34. doi:10.1007/BF00151270
 - IPCC (2021). *Climate Change 2021: The Physical Science Basis*. Working Group I contribution to the Sixth Assessment Report. Cambridge University Press.
+- Kopp, R. E. et al. (2005). The Paleoproterozoic snowball Earth: A climate disaster triggered by the evolution of oxygenic photosynthesis. *PNAS* 102, 11131–11136. doi:10.1073/pnas.0504878102
 - Li, Z. X. et al. (2008). Assembly, configuration, and break-up history of Rodinia: A synthesis. *Precambrian Research* 160, 179–210. doi:10.1016/j.precamres.2007.04.021
 - Macdonald, F. A. et al. (2010). Calibrating the Cryogenian. *Science* 327, 1241–1243. doi:10.1126/science.1183325
 - McKenzie, N. R. et al. (2016). Continental arc volcanism as the principal driver of icehouse-greenhouse variability. *Science* 352, 444–447. doi:10.1126/science.aad5787
