@@ -14,8 +14,15 @@
 // Changing them here does not change the model.
 
 === intro ===
-Geological records suggest that the ancient Earth went through two periods of complete or near-complete glaciation, towards the beginning and end of the Proterozoic era. Since then, ice has remained limited to the poles, when it has existed at all.
-What controls glaciation, and how can the Earth ice over? Explore the feedbacks yourself here. This model takes into account how the Sun's energy is absorbed or reflected by land and ocean at different latitudes. It includes an ice–albedo feedback (more ice -> more energy reflected -> Earth cools). Carbon dioxide affects greenhouse warming; it arrives from volcanic activity, and is removed by silicate weathering, especially under warm and wet conditions. Change the Sun, CO₂, volcanic rate or continents and watch the ice line respond and evolve over time. Drag on the map to redraw coastlines.
+Geological records suggest that the Earth was completely or almost completely glaciated at least three times, all in the Proterozoic:
+
+- Makganyene glaciation, ~2.4 Ga (one of the Paleoproterozoic Huronian glaciations, ~2.45–2.2 Ga)
+- Sturtian glaciation, ~717–661 Ma
+- Marinoan glaciation, ~650–635 Ma
+
+Since then, ice has never again reached the tropics.
+
+What controls glaciation, and how can the Earth ice over? Explore the feedbacks yourself here. This model takes into account how the Sun's energy is absorbed or reflected by land and ocean at different latitudes. It includes an ice–albedo feedback (more ice → more energy reflected → Earth cools). Carbon dioxide affects greenhouse warming; it arrives from volcanic activity and is removed by silicate weathering, especially under warm and wet conditions. Change the Sun, CO₂, volcanic rate or continents and watch the ice line respond and evolve over time. Drag on the map to redraw coastlines.
 
 === scenarios ===
 - **Modern Earth** — Sun 100% · CO₂ 420 ppm · volcanism 1× · basalt 0% · modern continents

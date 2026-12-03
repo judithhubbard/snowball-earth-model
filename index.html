@@ -84,7 +84,7 @@
 </style>
 
 <h1>Snowball Earth Model</h1>
-<p class="intro" data-text="intro"></p>
+<div class="intro" data-text="intro"></div>
 
 <div class="layout">
   <aside class="controls">
@@ -848,7 +848,7 @@
     document.querySelectorAll('[data-text]').forEach(el => {
       const t = (sec[el.dataset.text] || []).join('\n').trim();
       if (el.tagName === 'UL') el.innerHTML = t.split('\n').filter(l => /^- /.test(l)).map(l => '<li>' + inline(l.slice(2)) + '</li>').join('');
-      else if (el.tagName === 'SECTION') el.innerHTML = blocks(t);
+      else if (el.tagName === 'SECTION' || el.tagName === 'DIV') el.innerHTML = blocks(t);
       else el.innerHTML = inline(t.replace(/\s*\n\s*/g, ' '));
     });
     const mj = window.MathJax;
