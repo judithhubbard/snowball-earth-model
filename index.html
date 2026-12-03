@@ -82,13 +82,14 @@
   .readouts > div { border-top: 2px solid #000; padding-top: 0.3rem; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0.15rem; }
   .readouts .k { align-self: end; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
   .readouts .v { font-family: Menlo, Consolas, monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-  .eqs { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 0.5rem; column-width: 34em; column-gap: 2.5rem; }
-  .eqs p, .eqs li { font-size: 0.9rem; }
-  .eqs h2 { column-span: all; font-size: 1.35rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0.6rem 0 0.2rem; }
-  .eqs h3 { font-size: 1.05rem; color: var(--ink); margin: 1.4rem 0 0.35rem; break-after: avoid; }
-  .eqs .blk { break-inside: avoid; } .eqs .blk:first-of-type h3 { margin-top: 0.8rem; }
-  .eqs ul { padding-left: 1.1rem; margin: 0.3rem 0; } .eqs li { margin: 0.25rem 0; break-inside: avoid; }
-  .eqs mjx-container[display="true"] { break-inside: avoid; }
+  .eqs { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 0.5rem; column-width: 30em; column-gap: 2.5rem; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+  .eqs p, .eqs li { font-size: inherit; }
+  .eqs h2 { column-span: all; font-size: 1.1rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0.5rem 0 0.1rem; }
+  .eqs h3 { font-size: 0.95rem; color: var(--ink); margin: 1.1rem 0 0.25rem; break-after: avoid; }
+  .eqs .blk { break-inside: avoid; } .eqs .blk:first-of-type h3 { margin-top: 0.6rem; }
+  .eqs .blk:last-child { font-size: 0.8rem; }   /* references */
+  .eqs ul { padding-left: 1.1rem; margin: 0.2rem 0; } .eqs li { margin: 0.15rem 0; break-inside: avoid; }
+  .eqs mjx-container { color: var(--ink); } .eqs mjx-container[display="true"] { break-inside: avoid; font-size: 90%; margin: 0.4em 0 !important; }
   .legend { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.8rem; margin-top: 0.3rem; }
   .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; border: 1px solid #999; }
   .legend .l1::before { background: #B08D57; } .legend .l2::before { background: #F4F6F8; }
