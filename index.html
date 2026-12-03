@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <title>Snowball Earth Model</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -83,7 +84,7 @@
 </style>
 
 <h1>Snowball Earth Model</h1>
-<p class="intro">A latitude-band energy balance model with land and ocean, an ice–albedo feedback, and a slow carbon cycle. It runs continuously. Change the Sun, CO₂, volcanic rate or continents and watch the ice line respond. Drag on the map to redraw coastlines.</p>
+<p class="intro" data-text="intro"></p>
 
 <div class="layout">
   <aside class="controls">
@@ -106,10 +107,7 @@
       <button data-scn="modern">Modern Earth</button>
       <button data-scn="neo">Neoproterozoic</button>
     </div>
-    <ul class="note plist">
-      <li><strong>Modern Earth</strong> — Sun 100% · CO₂ 420 ppm · volcanism 1× · basalt 0% · modern continents</li>
-      <li><strong>Neoproterozoic</strong> — Sun 94% · CO₂ 420 ppm · volcanism 0.5× · basalt 7% · low-latitude supercontinent</li>
-    </ul>
+    <ul class="note plist" data-text="scenarios"></ul>
 
     <h2>Restart the ice</h2>
     <p class="note">Keeps settings, resets the clock, starts from:</p>
@@ -124,7 +122,7 @@
     <div class="row"><label for="co2">CO₂</label><input type="range" id="co2" min="0" max="6" step="any" value="2.6232"><span class="val" id="co2Val">420 ppm</span></div>
     <div class="row"><label for="volc">Volcanic CO₂</label><input type="range" id="volc" min="-0.6" max="0.6" step="0.05" value="0"><span class="val" id="volcVal">1.0 × today</span></div>
     <div class="row"><label for="basalt">Fresh flood basalt, % of land</label><input type="range" id="basalt" min="0" max="30" step="1" value="0"><span class="val" id="basaltVal">0%</span></div>
-    <ul class="note plist"><li>CO₂ slider: override; the carbon cycle continues from there</li><li>Volcanism: CO₂ input, × today</li><li>Fresh basalt: weathers 8× faster than average crust. Known provinces: Franklin 1.5% of land, Siberian Traps 5%, CAMP 7%</li><li>Balance for modern Earth: 280 ppm</li></ul>
+    <ul class="note plist" data-text="slider-notes"></ul>
 
     <p class="note" style="margin-top:0.8rem">Continents</p>
     <div class="btns">
@@ -137,7 +135,7 @@
     <p class="note">Land: <span id="landVal">—</span>. Drag on the map to edit.</p>
 
     <h2>Ice rules</h2>
-    <ul class="note plist"><li>Sea ice where annual mean T &lt; −1 °C</li><li>Land ice where annual mean T &lt; −8 °C</li><li>Albedo: ocean 0.28 · land 0.35 · ice 0.65</li></ul>
+    <ul class="note plist" data-text="ice-rules"></ul>
   </aside>
 
   <section>
@@ -157,52 +155,29 @@
       <figure class="g-globe">
         <canvas id="globe" width="560" height="560"></canvas>
         <div class="legend"><span class="l1">Land</span><span class="l2">Land ice</span><span class="l3">Ocean</span><span class="l4">Sea ice</span></div>
-        <figcaption>Modern continents are drawn from a coarse 10° map. For other layouts, the land in each band is drawn as one continent; only the fraction of each band that is land matters to the model.</figcaption>
+        <figcaption data-text="caption-globe"></figcaption>
       </figure>
       <figure class="g-tlat">
         <canvas id="tlat" width="560" height="260"></canvas>
-        <figcaption>Annual-mean temperature by latitude. Dashed lines: land and sea ice thresholds.</figcaption>
+        <figcaption data-text="caption-temperature"></figcaption>
       </figure>
       <figure class="g-phase">
         <canvas id="phase" width="560" height="260"></canvas>
-        <figcaption>Global mean temperature against atmospheric CO₂. The trail is the path taken; the dot is now.</figcaption>
+        <figcaption data-text="caption-phase"></figcaption>
       </figure>
       <figure class="g-strip">
         <canvas id="map" width="560" height="240"></canvas>
-        <figcaption>Coastline editor. Bands drawn with height proportional to area; land on the left, ocean on the right. Drag to move a coastline.</figcaption>
+        <figcaption data-text="caption-map"></figcaption>
       </figure>
       <figure class="g-tser">
         <canvas id="tseries" width="560" height="240"></canvas>
-        <figcaption>Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and dissolved in the ocean in atmospheric-ppm equivalent (blue, dashed), right axis, log scale.</figcaption>
+        <figcaption data-text="caption-timeseries"></figcaption>
       </figure>
     </div>
   </section>
 </div>
 
-<section class="eqs">
-  <h2>Model equations</h2>
-  <p>Ninety latitude bands, 2° each. For band $i$ with $x_i = \sin\varphi_i$ at its midpoint, land fraction $f_i$, and temperature $T_i$:</p>
-  \[ C_i \frac{dT_i}{dt} = Q\,s(x_i)\,(1-\alpha_i) \;-\; \big(A - \Delta F + B\,T_i\big) \;-\; C_{\rm tr}\,(T_i - \bar T) \]
-  <p>Sunlight by latitude: $s(x) = 1 - 0.241\,(3x^2 - 1)$, with $Q = 340$ W m⁻² × (solar constant / 100%).</p>
-  <p>Albedo from surface type and ice cover, where $\ell_i$ and $o_i$ are the ice-covered fractions of the land and ocean in the band (0 above the threshold + 3 °C, 1 below the threshold − 3 °C, linear between; thresholds −1 °C for sea ice, −8 °C for land ice):</p>
-  \[ \alpha_i = f_i\big[(1-\ell_i)\,0.35 + \ell_i\,0.65\big] + (1-f_i)\big[(1-o_i)\,0.28 + o_i\,0.65\big] \]
-  <p>Thermal emission $A + B T$ with $A = 196$ W m⁻², $B = 2.1$ W m⁻² °C⁻¹ at 420 ppm CO₂. Extra greenhouse forcing from CO₂ at concentration $c$:</p>
-  \[ \Delta F = 5.35\,\ln\frac{c}{420} + 0.39\left[\ln\frac{c}{420}\right]^2 \quad\text{(second term only for } c > 420\text{)} \]
-  <p>Heat transport toward the global mean with $C_{\rm tr} = 2.7$ W m⁻² °C⁻¹. Heat capacity $C_i = 0.5 f_i + 8\,(1-f_i)$ W yr m⁻² °C⁻¹ (ocean responds slowly, land quickly).</p>
-  <p>Carbon cycle, when on. Volcanic input $V = 0.044$ ppm yr⁻¹ × the volcanic multiplier. Weathering on ice-free land, faster where warm and at higher CO₂:</p>
-  \[ \frac{dc}{dt} = V - W, \qquad W = k\,(1 + 7b)\,V_0 \left(\frac{c}{420}\right)^{0.3} \sum_i w_i\, f_i\,(1-\ell_i)\, e^{(T_i - 15)/13.7} \]
-  <p>where $w_i$ is the band's fraction of Earth's surface, $b$ is the fraction of land that is fresh basalt (weathering 8× average crust), and $k$ is fixed so that $W = V$ for the modern Earth at the pre-industrial 280 ppm.</p>
-  <p>Half of the volcanic CO₂ is released under the sea. The ocean holds dissolved CO₂ in an amount $O$ (in atmospheric-ppm equivalent) that, over open water, equilibrates with the air in ~1000 years toward $O = 0.5\,c$. Under sea ice, exchange is cut to the open-water fraction plus 10% of the ice-covered area (cracks and thin ice), so submarine CO₂ accumulates in the ocean and is released when the ice breaks up:</p>
-  \[ \frac{dc}{dt} = 0.5\,V - W + E, \qquad \frac{dO}{dt} = 0.5\,V - E, \qquad E = \frac{O - 0.5\,c}{1.5}\,\frac{\text{contact}}{1000\ \text{yr}} \]
-  <h2>What the Neoproterozoic scenario assumes, and why</h2>
-  <ul>
-    <li>Sun 94%: its luminosity at 700 Ma from standard solar evolution.</li>
-    <li>Low-latitude supercontinent: Rodinia straddled the equator.</li>
-    <li>Fresh basalt 7% of land: the Franklin large igneous province erupted across equatorial Laurentia at 717 Ma, the age of the Sturtian onset (~1.5% of land), with several other Cryogenian provinces; 7% is the size of the largest known province (CAMP). Basalt consumes CO₂ ~8× faster than average crust per unit area (Dessert et al. 2003).</li>
-    <li>Volcanism 0.5×: Neoproterozoic outgassing is not measured. Continental-arc activity, traced by detrital zircons, was at a minimum through the Cryogenian (McKenzie et al. 2016, <em>Science</em>), which argues for reduced CO₂ output; half of modern is within the range considered.</li>
-  </ul>
-  <p>With these values CO₂ falls below this model's freezing point of ~150 ppm (with a 94% Sun). Comprehensive climate models freeze at ~100–300 ppm under the same Sun. Ice thresholds are set from present-day observations: sea-ice edges sit at annual mean air temperatures of about −1 to −5 °C, ice-sheet margins near −8 °C; the model uses −1 °C for sea ice, at the warm end of that range, and consequently has somewhat more sea ice than today (edge at ~58° rather than ~62°). One planetary albedo, 0.65, is used for all ice. The exit from the frozen state occurs at ~0.25 bar of CO₂; published estimates range from 0.1 to over 0.3 bar depending on ice albedo and dust. Under full ice cover the model's weathering is zero: there is no exposed rock and, on a frozen planet, almost no rain. Half of volcanic CO₂ enters the ocean rather than the air. With 10% of the ice-covered ocean still exchanging gas through cracks and thin ice, the ocean stays close to equilibrium with the air and simply holds a third of the added carbon, which makes the frozen interval about 1.5× longer than if all volcanic CO₂ went to the air (~16 Myr in the scenario). A perfectly sealed ocean would store the submarine half entirely, doubling the interval and releasing the stored CO₂ when the ice breaks; how leaky the ice was is not known.</p>
-</section>
+<section class="eqs" data-text="equations"></section>
 <footer class="foot">
   <span>Made by Judith Hubbard · <a href="https://earthquakeinsights.substack.com" data-ev="earthquake-insights">Earthquake Insights</a> · <a href="https://earthquakeinsights.com/unusual/" data-ev="unusual-earthquakes">Unusual earthquakes</a> · <a href="https://judithhubbard.github.io/iceages/" data-ev="iceages">Orbital cycles and ice ages</a> · <a href="https://statebilltracker.org" data-ev="state-bill-tracker">State Bill Tracker</a></span>
 </footer>
@@ -246,7 +221,7 @@
     TfLand: -8,         // land ice persists below this annual mean T (ice-sheet margins)
     TfOcean: -1,        // sea ice persists below this (observed sea-ice edges: −1 to −5 °C annual mean)
     ramp: 6,            // width (deg C) of the partial-ice ramp around the threshold
-    capOcean: 30,       // W yr m^-2 K^-1 (mixed layer plus upper ocean)
+    capOcean: 8,        // W yr m^-2 K^-1 (~60 m ocean mixed layer)
     capLand: 0.5,
     V0: 0.044,          // ppm / yr volcanic CO2 (8e12 mol/yr)
     subaerial: 0.5,     // fraction of volcanic CO2 released above sea level (rest enters the ocean)
@@ -785,7 +760,7 @@
     if (prevIce !== null && prevT !== null && prevCO2 !== null && Math.abs(d.iceArea - prevIce) < 0.0005 && Math.abs(d.Tbar - prevT) < 0.01 && Math.abs(st.co2 / prevCO2 - 1) < 0.0005) {
       msg = (d.iceArea >= 0.99 ? 'Fully frozen and in balance. ' : d.iceArea <= 0.005 ? 'Ice-free and in balance. ' : 'In balance. ')
           + 'Volcanic input equals weathering at ' + fmtCO2(st.co2) + '. Nothing will change until you move a slider or change the continents.'
-          + (d.iceArea >= 0.99 ? ' A frozen planet reflects too much sunlight to thaw at this CO₂; it needs tens of thousands of ppm.' : '');
+          + (d.iceArea >= 0.99 ? ' A frozen planet reflects too much sunlight to thaw at this CO₂; it needs roughly 100,000–250,000 ppm (0.1–0.25 bar), depending on the Sun.' : '');
       if (d.iceArea >= 0.99 && st.diag.V > 0) msg = 'Fully frozen · CO₂ rising slowly (volcanoes > weathering). Speed up to see it.';
     }
     $('status').textContent = msg;
@@ -842,5 +817,46 @@
   document.getElementById("map")?.addEventListener("pointerdown", () => count("map-edit"));
   const eq = document.querySelector("section.eqs");
   if (eq) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { count("reached/equations"); io.disconnect(); } }); io.observe(eq); }
+})();
+</script>
+<script>
+// Page text lives in text.md (edit that file, not this one).
+(function () {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  function blocks(text) {               // paragraphs, ## headings, - bullets, \[ \] equations
+    const out = []; let list = null;
+    text.split(/\n\s*\n/).forEach(chunk => {
+      chunk.split('\n').forEach(line => {
+        if (/^- /.test(line)) { if (!list) { list = []; out.push(list); } list.push(line.slice(2)); return; }
+        list = null;
+        if (/^## /.test(line)) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
+        else if (/^\\\[/.test(line.trim())) out.push(esc(line));
+        else if (line.trim()) out.push('<p>' + inline(line) + '</p>');
+      });
+      list = null;
+    });
+    return out.map(b => Array.isArray(b) ? '<ul>' + b.map(i => '<li>' + inline(i) + '</li>').join('') + '</ul>' : b).join('\n');
+  }
+  function render(src) {
+    const sec = {}; let cur = null;
+    src.replace(/\r/g, '').split('\n').forEach(line => {
+      if (/^\/\//.test(line)) return;
+      const m = line.match(/^===\s*(\S+)\s*===\s*$/);
+      if (m) { cur = m[1]; sec[cur] = []; } else if (cur) sec[cur].push(line);
+    });
+    document.querySelectorAll('[data-text]').forEach(el => {
+      const t = (sec[el.dataset.text] || []).join('\n').trim();
+      if (el.tagName === 'UL') el.innerHTML = t.split('\n').filter(l => /^- /.test(l)).map(l => '<li>' + inline(l.slice(2)) + '</li>').join('');
+      else if (el.tagName === 'SECTION') el.innerHTML = blocks(t);
+      else el.innerHTML = inline(t.replace(/\s*\n\s*/g, ' '));
+    });
+    const mj = window.MathJax;
+    if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(() => mj.typesetPromise());
+  }
+  fetch('text.md', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(render).catch(() => {
+    const el = document.querySelector('[data-text="intro"]');
+    if (el) el.textContent = 'The page text (text.md) could not be loaded. Open the page from the website, or run a local web server in this folder.';
+  });
 })();
 </script>
