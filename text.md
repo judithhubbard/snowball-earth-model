@@ -60,44 +60,72 @@ Coastline editor. Bands drawn with height proportional to area; land on the left
 Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and dissolved in the ocean in atmospheric-ppm equivalent (blue, dashed), right axis, log scale.
 
 === equations ===
-## Model equations
+## Energy balance
 
-Ninety latitude bands, 2° each. For band $i$ with $x_i = \sin\varphi_i$ at its midpoint, land fraction $f_i$, and temperature $T_i$:
+- 90 latitude bands, 2° each; annual means (no seasons). Band $i$ has land fraction $f_i$ and temperature $T_i$; $x_i = \sin\varphi_i$.
 
 \[ C_i \frac{dT_i}{dt} = Q\,s(x_i)\,(1-\alpha_i) \;-\; \big(A - \Delta F + B\,T_i\big) \;-\; C_{\rm tr}\,(T_i - \bar T) \]
 
-Sunlight by latitude: $s(x) = 1 - 0.241\,(3x^2 - 1)$, with $Q = 340$ W m⁻² × (solar constant / 100%).
-
-Albedo from surface type and ice cover, where $\ell_i$ and $o_i$ are the ice-covered fractions of the land and ocean in the band (0 above the threshold + 3 °C, 1 below the threshold − 3 °C, linear between; thresholds −1 °C for sea ice, −8 °C for land ice):
+- Sunlight by latitude: $s(x) = 1 - 0.241\,(3x^2 - 1)$; $Q = 340$ W m⁻² × solar % (North et al. 1981).
+- Outgoing longwave: $A + BT$; $A = 196$ W m⁻², $B = 2.1$ W m⁻² °C⁻¹ at 420 ppm (form and $B$: North et al. 1981).
+- CO₂ forcing: $\Delta F = 5.35 \ln(c/420)$ (Myhre et al. 1998), plus $0.39[\ln(c/420)]^2$ above 420 ppm (Byrne & Goldblatt 2014).
+- Heat transport toward the global mean: $C_{\rm tr} = 2.7$ W m⁻² °C⁻¹ (form: Budyko 1969).
+- Heat capacity: ocean 8 W yr m⁻² °C⁻¹ (~60 m mixed layer); land 0.5.
+- Planetary albedo (including clouds): ocean 0.28, land 0.35, ice 0.65. Model values.
+- Ice: sea ice below −1 °C, land ice below −8 °C annual mean, partial cover within ±3 °C of each threshold. Model values.
 
 \[ \alpha_i = f_i\big[(1-\ell_i)\,0.35 + \ell_i\,0.65\big] + (1-f_i)\big[(1-o_i)\,0.28 + o_i\,0.65\big] \]
 
-Thermal emission $A + B T$ with $A = 196$ W m⁻², $B = 2.1$ W m⁻² °C⁻¹ at 420 ppm CO₂. Extra greenhouse forcing from CO₂ at concentration $c$:
+- $\ell_i$, $o_i$: ice-covered fractions of land and ocean in band $i$.
 
-\[ \Delta F = 5.35\,\ln\frac{c}{420} + 0.39\left[\ln\frac{c}{420}\right]^2 \quad\text{(second term only for } c > 420\text{)} \]
+## Carbon cycle
 
-Heat transport toward the global mean with $C_{\rm tr} = 2.7$ W m⁻² °C⁻¹. Heat capacity $C_i = 0.5 f_i + 8\,(1-f_i)$ W yr m⁻² °C⁻¹ (ocean responds slowly, land quickly).
-
-Carbon cycle, when on. Volcanic input $V = 0.044$ ppm yr⁻¹ × the volcanic multiplier. Weathering on ice-free land, faster where warm and at higher CO₂:
+- Volcanic CO₂: $V_0 = 0.044$ ppm yr⁻¹ (8 × 10¹² mol C yr⁻¹; within the 0.13–0.44 Gt CO₂ yr⁻¹ range of Gerlach 2011). Half is released under the sea. Model value.
+- Weathering: temperature e-folding 13.7 °C and CO₂ exponent 0.3 (Walker et al. 1981). Zero on ice-covered land.
 
 \[ W = k\,(1 + 7b)\,V_0 \left(\frac{c}{420}\right)^{0.3} \sum_i w_i\, f_i\,(1-\ell_i)\, e^{(T_i - 15)/13.7} \]
 
-where $w_i$ is the band's fraction of Earth's surface, $b$ is the fraction of land that is fresh basalt (weathering 8× average crust), and $k$ is fixed so that $W = V$ for the modern Earth at the pre-industrial 280 ppm.
-
-Half of the volcanic CO₂ is released under the sea. The ocean holds dissolved CO₂ in an amount $O$ (in atmospheric-ppm equivalent) that, over open water, equilibrates with the air in ~1000 years toward $O = 0.5\,c$. Under sea ice, exchange is cut to the open-water fraction plus 10% of the ice-covered area (cracks and thin ice), so submarine CO₂ accumulates in the ocean and is released when the ice breaks up:
+- $w_i$: area fraction of band $i$. $b$: fraction of land that is fresh basalt. $k$: set so $W = V$ for modern Earth at 280 ppm.
+- Fresh basalt weathers 8× faster than average crust (Dessert et al. 2003).
+- Ocean CO₂ $O$ (atmospheric-ppm equivalent): equilibrium $O = 0.5\,c$; equilibrates in ~1000 yr over open water; exchange through 10% of ice-covered area. Model values.
 
 \[ \frac{dc}{dt} = 0.5\,V - W + E, \qquad \frac{dO}{dt} = 0.5\,V - E, \qquad E = \frac{O - 0.5\,c}{1.5}\,\frac{\text{contact}}{1000\ \text{yr}} \]
 
-## What the Neoproterozoic scenario assumes, and why
+## Neoproterozoic scenario
 
-- Sun 94%: its luminosity at 700 Ma from standard solar evolution.
-- Low-latitude supercontinent: Rodinia straddled the equator.
-- Fresh basalt 7% of land: the Franklin large igneous province erupted across equatorial Laurentia at 717 Ma, the age of the Sturtian onset (~1.5% of land), with several other Cryogenian provinces; 7% is the size of the largest known province (CAMP). Basalt consumes CO₂ ~8× faster than average crust per unit area (Dessert et al. 2003).
-- Volcanism 0.5×: Neoproterozoic outgassing is not measured. Continental-arc activity, traced by detrital zircons, was at a minimum through the Cryogenian (McKenzie et al. 2016, *Science*), which argues for reduced CO₂ output; half of modern is within the range considered.
+- Sun 94%: luminosity at 700 Ma (Gough 1981).
+- Low-latitude supercontinent: Rodinia (Li et al. 2008).
+- Fresh basalt 7% of land: Franklin large igneous province, ~717 Ma, at the Sturtian onset (Macdonald et al. 2010); 7% is the size of the largest known province (CAMP).
+- Volcanism 0.5×: continental-arc minimum in the Cryogenian (McKenzie et al. 2016).
 
-With these values CO₂ falls below this model's freezing point of ~190 ppm (with a 94% Sun). Comprehensive climate models freeze at ~100–300 ppm under the same Sun. Ice thresholds are set from present-day observations: sea-ice edges sit at annual mean air temperatures of about −1 to −5 °C, ice-sheet margins near −8 °C; the model uses −1 °C for sea ice, at the warm end of that range, and consequently has somewhat more sea ice than today (edge at ~58° rather than ~62°). One planetary albedo, 0.65, is used for all ice. The exit from the frozen state occurs at ~0.25 bar of CO₂; published estimates range from 0.1 to over 0.3 bar depending on ice albedo and dust. Under full ice cover the model's weathering is zero: there is no exposed rock and, on a frozen planet, almost no rain. Half of volcanic CO₂ enters the ocean rather than the air. With 10% of the ice-covered ocean still exchanging gas through cracks and thin ice, the ocean stays close to equilibrium with the air and simply holds a third of the added carbon, which makes the frozen interval about 1.5× longer than if all volcanic CO₂ went to the air (~16 Myr in the scenario). A perfectly sealed ocean would store the submarine half entirely, doubling the interval and releasing the stored CO₂ when the ice breaks; how leaky the ice was is not known.
+## Model results
 
-Two simplifications affect timing and sensitivity. The ocean here holds half as much CO₂ as the air; the real ocean holds ~50× more carbon, so this model's carbon cycle responds in ~10 kyr rather than hundreds of kyr. With $B = 2.1$ the model warms ~1.9 °C per doubling of CO₂, below the IPCC likely range of 2.5–4 °C.
+- Freezes below ~190 ppm CO₂ (94% Sun, low-latitude supercontinent).
+- Thaws at ~0.24 bar CO₂. Published estimates: 0.1 to over 0.3 bar (Pierrehumbert et al. 2011).
+- Neoproterozoic scenario: frozen for ~16 Myr.
+- Warming per doubling of CO₂: ~1.9 °C. IPCC likely range: 2.5–4 °C (IPCC 2021).
+
+## Limitations
+
+- No seasons, rainfall, sea-ice motion or ocean circulation.
+- Only the land fraction in each band matters, not continent shape or longitude.
+- The ocean stores ~100× less carbon than the real ocean, so CO₂ adjusts in ~10 kyr rather than hundreds of kyr.
+
+## References
+
+- Budyko, M. I. (1969). The effect of solar radiation variations on the climate of the Earth. *Tellus* 21, 611–619. doi:10.3402/tellusa.v21i5.10109
+- Byrne, B. & Goldblatt, C. (2014). Radiative forcing at high concentrations of well-mixed greenhouse gases. *Geophysical Research Letters* 41, 152–160. doi:10.1002/2013GL058456
+- Dessert, C. et al. (2003). Basalt weathering laws and the impact of basalt weathering on the global carbon cycle. *Chemical Geology* 202, 257–273. doi:10.1016/j.chemgeo.2002.10.001
+- Gerlach, T. (2011). Volcanic versus anthropogenic carbon dioxide. *Eos* 92, 201–202. doi:10.1029/2011EO240001
+- Gough, D. O. (1981). Solar interior structure and luminosity variations. *Solar Physics* 74, 21–34. doi:10.1007/BF00151270
+- IPCC (2021). *Climate Change 2021: The Physical Science Basis*. Working Group I contribution to the Sixth Assessment Report. Cambridge University Press.
+- Li, Z. X. et al. (2008). Assembly, configuration, and break-up history of Rodinia: A synthesis. *Precambrian Research* 160, 179–210. doi:10.1016/j.precamres.2007.04.021
+- Macdonald, F. A. et al. (2010). Calibrating the Cryogenian. *Science* 327, 1241–1243. doi:10.1126/science.1183325
+- McKenzie, N. R. et al. (2016). Continental arc volcanism as the principal driver of icehouse-greenhouse variability. *Science* 352, 444–447. doi:10.1126/science.aad5787
+- Myhre, G. et al. (1998). New estimates of radiative forcing due to well mixed greenhouse gases. *Geophysical Research Letters* 25, 2715–2718. doi:10.1029/98GL01908
+- North, G. R., Cahalan, R. F. & Coakley, J. A. (1981). Energy balance climate models. *Reviews of Geophysics* 19, 91–121. doi:10.1029/RG019i001p00091
+- Pierrehumbert, R. T. et al. (2011). Climate of the Neoproterozoic. *Annual Review of Earth and Planetary Sciences* 39, 417–460. doi:10.1146/annurev-earth-040809-152447
+- Walker, J. C. G., Hays, P. B. & Kasting, J. F. (1981). A negative feedback mechanism for the long-term stabilization of Earth's surface temperature. *Journal of Geophysical Research* 86, 9776–9782. doi:10.1029/JC086iC10p09776
 
 === tips ===
 time: Model years since the last restart or scenario change.
