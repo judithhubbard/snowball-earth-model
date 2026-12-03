@@ -24,6 +24,8 @@ This model calculates how much sunlight land, ocean and ice absorb or reflect at
 
 Change the Sun, CO₂, volcanic rate or continents and watch the ice line respond over time. Drag on the map to redraw coastlines.
 
+Could Earth ice over again today? The Sun is about 6% brighter now than it was 700 million years ago. Try it for yourself.
+
 === glaciations ===
 ## Proterozoic global glaciations
 
