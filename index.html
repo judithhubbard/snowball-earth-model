@@ -840,7 +840,7 @@
 // Page text lives in text.md (edit that file, not this one).
 (function () {
   const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const inline = t => esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  const inline = t => esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\[([^\]]+)\]\(tip:([\w-]+)\)/g, '<span class="tip" data-tip="$2">$1</span>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
   function blocks(text) {               // paragraphs, ## headings, - bullets, \[ \] equations
     const out = []; let list = null;
     text.split(/\n\s*\n/).forEach(chunk => {

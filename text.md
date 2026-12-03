@@ -6,7 +6,7 @@
 //   blank line       new paragraph
 //   ## Heading       heading
 //   - item           bullet point (in a list section, each "- " line is one item)
-//   **bold**  *italic*   [link text](https://...)
+//   **bold**  *italic*   [link text](https://...)   [word](tip:name) = word with the tip called name
 //   $x_i$            inline math (LaTeX);  \[ ... \]  on its own line = displayed equation
 //   Lines starting with // are notes like this one and are not shown.
 //   tips section: one line per tip, "name: text". The name links it to a word on the page; keep names as they are.
@@ -35,7 +35,7 @@ Could Earth ice over again today? The Sun is about 6% brighter now than it was 7
 
 === scenarios ===
 - **Modern Earth** — Sun 100% · CO₂ 420 ppm · volcanism 1× · basalt 0% · modern continents
-- **Neoproterozoic** — Sun 94% · CO₂ 420 ppm · volcanism 0.5× · basalt 7% · low-latitude supercontinent
+- **[Neoproterozoic](tip:neo-scenario)** — Sun 94% · CO₂ 420 ppm · volcanism 0.5× · basalt 7% · low-latitude supercontinent
 - **Paleoproterozoic** (no preset) — Sun 83% · continents, CO₂ and outgassing poorly known · likely trigger: loss of a methane greenhouse as oxygen rose, ~2.4 Ga (not in this model)
 
 === caption-globe ===
@@ -91,6 +91,7 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 - Low-latitude supercontinent: Rodinia (Li et al. 2008).
 - Fresh basalt 7% of land: Franklin large igneous province, ~717 Ma, at the Sturtian onset (Macdonald et al. 2010); 7% is the size of the largest known province (CAMP).
 - Volcanism 0.5×: continental-arc minimum in the Cryogenian (McKenzie et al. 2016).
+- Sun and continents are from independent evidence. Volcanism and basalt are set at the ends of the plausible range: the model freezes only with both. With 1× volcanism, or with Franklin's 1.5% of basalt, it does not.
 
 ## Paleoproterozoic (no preset)
 
@@ -143,3 +144,4 @@ solar: Brightness of the Sun as a percentage of today. About 94% at 700 Ma and 8
 co2-slider: Sets atmospheric CO₂ directly. The carbon cycle continues from the new value. Modern Earth is in balance at 280 ppm.
 volcanic: Volcanic CO₂ input relative to today (1× = 0.044 ppm per year). Half goes to the air, half to the ocean.
 basalt: Fraction of land that is fresh flood basalt, which weathers about 8× faster than average crust and so removes CO₂ faster. For scale: Franklin 1.5% of land, Siberian Traps 5%, CAMP 7%.
+neo-scenario: Sun and continent position come from independent evidence. Volcanism (0.5×) and basalt (7%) are set at the ends of the plausible range; the model freezes only with both. With Franklin's mapped 1.5% of basalt, CO₂ settles near 220 ppm and ice stops at ~38% cover.
