@@ -114,20 +114,20 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 
 ## References
 
-- Budyko, M. I. (1969). The effect of solar radiation variations on the climate of the Earth. *Tellus* 21, 611–619. doi:10.3402/tellusa.v21i5.10109
-- Byrne, B. & Goldblatt, C. (2014). Radiative forcing at high concentrations of well-mixed greenhouse gases. *Geophysical Research Letters* 41, 152–160. doi:10.1002/2013GL058456
-- Dessert, C. et al. (2003). Basalt weathering laws and the impact of basalt weathering on the global carbon cycle. *Chemical Geology* 202, 257–273. doi:10.1016/j.chemgeo.2002.10.001
-- Gerlach, T. (2011). Volcanic versus anthropogenic carbon dioxide. *Eos* 92, 201–202. doi:10.1029/2011EO240001
-- Gough, D. O. (1981). Solar interior structure and luminosity variations. *Solar Physics* 74, 21–34. doi:10.1007/BF00151270
+- Budyko, M. I. (1969). The effect of solar radiation variations on the climate of the Earth. *Tellus* 21, 611–619. [doi:10.3402/tellusa.v21i5.10109](https://doi.org/10.3402/tellusa.v21i5.10109)
+- Byrne, B. & Goldblatt, C. (2014). Radiative forcing at high concentrations of well-mixed greenhouse gases. *Geophysical Research Letters* 41, 152–160. [doi:10.1002/2013GL058456](https://doi.org/10.1002/2013GL058456)
+- Dessert, C. et al. (2003). Basalt weathering laws and the impact of basalt weathering on the global carbon cycle. *Chemical Geology* 202, 257–273. [doi:10.1016/j.chemgeo.2002.10.001](https://doi.org/10.1016/j.chemgeo.2002.10.001)
+- Gerlach, T. (2011). Volcanic versus anthropogenic carbon dioxide. *Eos* 92, 201–202. [doi:10.1029/2011EO240001](https://doi.org/10.1029/2011EO240001)
+- Gough, D. O. (1981). Solar interior structure and luminosity variations. *Solar Physics* 74, 21–34. [doi:10.1007/BF00151270](https://doi.org/10.1007/BF00151270)
 - IPCC (2021). *Climate Change 2021: The Physical Science Basis*. Working Group I contribution to the Sixth Assessment Report. Cambridge University Press.
-- Kopp, R. E. et al. (2005). The Paleoproterozoic snowball Earth: A climate disaster triggered by the evolution of oxygenic photosynthesis. *PNAS* 102, 11131–11136. doi:10.1073/pnas.0504878102
-- Li, Z. X. et al. (2008). Assembly, configuration, and break-up history of Rodinia: A synthesis. *Precambrian Research* 160, 179–210. doi:10.1016/j.precamres.2007.04.021
-- Macdonald, F. A. et al. (2010). Calibrating the Cryogenian. *Science* 327, 1241–1243. doi:10.1126/science.1183325
-- McKenzie, N. R. et al. (2016). Continental arc volcanism as the principal driver of icehouse-greenhouse variability. *Science* 352, 444–447. doi:10.1126/science.aad5787
-- Myhre, G. et al. (1998). New estimates of radiative forcing due to well mixed greenhouse gases. *Geophysical Research Letters* 25, 2715–2718. doi:10.1029/98GL01908
-- North, G. R., Cahalan, R. F. & Coakley, J. A. (1981). Energy balance climate models. *Reviews of Geophysics* 19, 91–121. doi:10.1029/RG019i001p00091
-- Pierrehumbert, R. T. et al. (2011). Climate of the Neoproterozoic. *Annual Review of Earth and Planetary Sciences* 39, 417–460. doi:10.1146/annurev-earth-040809-152447
-- Walker, J. C. G., Hays, P. B. & Kasting, J. F. (1981). A negative feedback mechanism for the long-term stabilization of Earth's surface temperature. *Journal of Geophysical Research* 86, 9776–9782. doi:10.1029/JC086iC10p09776
+- Kopp, R. E. et al. (2005). The Paleoproterozoic snowball Earth: A climate disaster triggered by the evolution of oxygenic photosynthesis. *PNAS* 102, 11131–11136. [doi:10.1073/pnas.0504878102](https://doi.org/10.1073/pnas.0504878102)
+- Li, Z. X. et al. (2008). Assembly, configuration, and break-up history of Rodinia: A synthesis. *Precambrian Research* 160, 179–210. [doi:10.1016/j.precamres.2007.04.021](https://doi.org/10.1016/j.precamres.2007.04.021)
+- Macdonald, F. A. et al. (2010). Calibrating the Cryogenian. *Science* 327, 1241–1243. [doi:10.1126/science.1183325](https://doi.org/10.1126/science.1183325)
+- McKenzie, N. R. et al. (2016). Continental arc volcanism as the principal driver of icehouse-greenhouse variability. *Science* 352, 444–447. [doi:10.1126/science.aad5787](https://doi.org/10.1126/science.aad5787)
+- Myhre, G. et al. (1998). New estimates of radiative forcing due to well mixed greenhouse gases. *Geophysical Research Letters* 25, 2715–2718. [doi:10.1029/98GL01908](https://doi.org/10.1029/98GL01908)
+- North, G. R., Cahalan, R. F. & Coakley, J. A. (1981). Energy balance climate models. *Reviews of Geophysics* 19, 91–121. [doi:10.1029/RG019i001p00091](https://doi.org/10.1029/RG019i001p00091)
+- Pierrehumbert, R. T. et al. (2011). Climate of the Neoproterozoic. *Annual Review of Earth and Planetary Sciences* 39, 417–460. [doi:10.1146/annurev-earth-040809-152447](https://doi.org/10.1146/annurev-earth-040809-152447)
+- Walker, J. C. G., Hays, P. B. & Kasting, J. F. (1981). A negative feedback mechanism for the long-term stabilization of Earth's surface temperature. *Journal of Geophysical Research* 86, 9776–9782. [doi:10.1029/JC086iC10p09776](https://doi.org/10.1029/JC086iC10p09776)
 
 === tips ===
 time: Model years since the last restart or scenario change.
