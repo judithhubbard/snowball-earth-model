@@ -147,4 +147,4 @@ solar: Brightness of the Sun as a percentage of today. About 94% at 700 Ma and 8
 co2-slider: Sets atmospheric CO₂ directly. The carbon cycle continues from the new value. Modern Earth is in balance at 280 ppm.
 volcanic: Volcanic CO₂ input relative to today (1× = 0.044 ppm per year). Half goes to the air, half to the ocean.
 basalt: Fraction of land that is fresh flood basalt, which weathers about 8× faster than average crust and so removes CO₂ faster. For scale: Franklin 1.5% of land, Siberian Traps 5%, CAMP 7%.
-neo-scenario: Sun and continent position come from independent evidence. Volcanism (0.5×) and basalt (7%) are set at the ends of the plausible range; the model freezes only with both. With Franklin's mapped 1.5% of basalt, CO₂ settles near 220 ppm and ice stops at ~38% cover.
+neo-scenario: The Sun's brightness and the continent positions come from independent evidence. Volcanism (0.5×) and basalt (7%) are set at the ends of the plausible range, and the model freezes only with both. With more volcanism or less basalt, it does not.
