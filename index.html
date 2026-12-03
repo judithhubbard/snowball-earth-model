@@ -537,6 +537,20 @@
 
   // ---------- drawing ----------
   const map = $('map'), tlat = $('tlat'), tser = $('tseries'), phase = $('phase'), globe = $('globe');
+  // draw each canvas at its displayed size and the screen's pixel density, so text is sharp and true to size
+  const FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+  const font = (px, w) => (w ? w + ' ' : '') + px + 'px ' + FONT;
+  const num = v => (v < 0 ? '−' + (-v) : String(v));          // proper minus sign
+  const latLab = lat => lat > 0 ? lat + '°N' : lat < 0 ? (-lat) + '°S' : '0°';
+  [map, tlat, tser, phase, globe].forEach(cv => { cv.dataset.aspect = cv.height / cv.width; });
+  function prep(cv) {
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    const w = Math.max(200, Math.round(cv.clientWidth || cv.width)), h = Math.round(w * +cv.dataset.aspect);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return [ctx, w, h];
+  }
+  window.addEventListener('resize', () => { if (!running) draw(); });
   const NB = M.NB, bands = M.bands, REP = M.REP;
   const cum = [0]; for (let i = 0; i < NB; i++) cum.push(cum[i] + bands[i].w);  // cumulative area, 0..1
 
@@ -549,7 +563,7 @@
   const C_LAND = '#B08D57', C_LANDICE = '#F4F6F8', C_OCEAN = '#3D7AB5', C_SEAICE = '#D8E6F0';
 
   function drawMap() {
-    const ctx = map.getContext('2d'), W = map.width, H = map.height;
+    const [ctx, W, H] = prep(map);
     const L = 44, R = 12, T0 = 10, B0 = 14;
     const pw = W - L - R, ph = H - T0 - B0;
     ctx.clearRect(0, 0, W, H);
@@ -565,13 +579,13 @@
     }
     // frame and labels
     ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.strokeRect(L, T0, pw, ph);
-    ctx.fillStyle = '#000'; ctx.font = '11px Menlo, Consolas, monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#000'; ctx.font = font(12); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (let i = 0; i <= NB; i += 3 * REP) {
       const lat = 90 - M.BAND * i, y = T0 + cum[i] * ph;
-      ctx.fillText((lat > 0 ? lat + 'N' : lat < 0 ? (-lat) + 'S' : '0'), L - 5, y);
+      if (Math.abs(lat) < 90) ctx.fillText(latLab(lat), L - 5, y);   // poles: bands too thin to label
       ctx.beginPath(); ctx.moveTo(L - 3, y); ctx.lineTo(L, y); ctx.stroke();
     }
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = '11px Helvetica, Arial, sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = font(12);
     ctx.fillText('land', L + 2, H - 3);
     ctx.textAlign = 'right'; ctx.fillText('ocean', L + pw - 2, H - 3);
   }
@@ -579,8 +593,8 @@
   let dragging = false;
   function mapEdit(ev) {
     const r = map.getBoundingClientRect();
-    const x = (ev.clientX - r.left) * map.width / r.width, y = (ev.clientY - r.top) * map.height / r.height;
-    const L = 44, R = 12, T0 = 10, B0 = 14, pw = map.width - L - R, ph = map.height - T0 - B0;
+    const x = ev.clientX - r.left, y = ev.clientY - r.top;
+    const L = 44, R = 12, T0 = 10, B0 = 14, pw = r.width - L - R, ph = r.height - T0 - B0;
     const a = (y - T0) / ph;
     if (a < 0 || a > 1) return;
     let i = 0; while (i < NB - 1 && cum[i + 1] < a) i++;
@@ -601,24 +615,24 @@
   }
 
   function drawTlat() {
-    const ctx = tlat.getContext('2d'), W = tlat.width, H = tlat.height;
+    const [ctx, W, H] = prep(tlat);
     const L = 44, R = 14, T0 = 12, B0 = 34, pw = W - L - R, ph = H - T0 - B0;
     ctx.clearRect(0, 0, W, H);
     const tmin = -60, tmax = 40;
     const yOf = T => T0 + (tmax - T) / (tmax - tmin) * ph;
     const xOf = lat => L + (90 - lat) / 180 * pw;
     // gridlines
-    ctx.font = '11px Menlo, Consolas, monospace'; ctx.fillStyle = '#000'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.font = font(12); ctx.fillStyle = '#000'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (let T = tmin; T <= tmax; T += 20) {
       const y = yOf(T);
       ctx.strokeStyle = T === 0 ? '#999' : '#e4e4e4'; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
-      ctx.fillText(T, L - 5, y);
+      ctx.fillText(num(T), L - 5, y);
     }
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (let lat = 90; lat >= -90; lat -= 30) {
       const x = xOf(lat);
       ctx.strokeStyle = '#e4e4e4'; ctx.beginPath(); ctx.moveTo(x, T0); ctx.lineTo(x, T0 + ph); ctx.stroke();
-      ctx.fillText(lat > 0 ? lat + 'N' : lat < 0 ? (-lat) + 'S' : '0', x, T0 + ph + 4);
+      ctx.fillText(latLab(lat), x, T0 + ph + 6);
     }
     ctx.fillText('latitude', L + pw / 2, T0 + ph + 18);
     ctx.save(); ctx.translate(12, T0 + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText('°C', 0, 0); ctx.restore();
@@ -627,9 +641,10 @@
     ctx.strokeStyle = C_LAND; ctx.beginPath(); ctx.moveTo(L, yOf(st.p.TfLand)); ctx.lineTo(L + pw, yOf(st.p.TfLand)); ctx.stroke();
     ctx.strokeStyle = C_OCEAN; ctx.beginPath(); ctx.moveTo(L, yOf(st.p.TfOcean)); ctx.lineTo(L + pw, yOf(st.p.TfOcean)); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = '10px Helvetica, Arial, sans-serif';
-    ctx.fillStyle = C_LAND; ctx.fillText('land ice', L + 4, yOf(st.p.TfLand) - 2);
-    ctx.fillStyle = C_OCEAN; ctx.fillText('sea ice', L + 4, yOf(st.p.TfOcean) + 11);
+    // labels outside the gap between the two lines: sea ice above its line, land ice below its line
+    ctx.textAlign = 'left'; ctx.font = font(12);
+    ctx.textBaseline = 'bottom'; ctx.fillStyle = C_OCEAN; ctx.fillText('sea ice', L + pw * 0.5 + 6, yOf(st.p.TfOcean) - 3);
+    ctx.textBaseline = 'top'; ctx.fillStyle = '#8A6A3A'; ctx.fillText('land ice', L + pw * 0.5 + 6, yOf(st.p.TfLand) + 3);
     // temperature curve
     ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath();
     for (let i = 0; i < NB; i++) {
@@ -648,17 +663,17 @@
   }
 
   function drawSeries() {
-    const ctx = tser.getContext('2d'), W = tser.width, H = tser.height;
+    const [ctx, W, H] = prep(tser);
     const L = 44, R = 60, T0 = 12, B0 = 34, pw = W - L - R, ph = H - T0 - B0;
     ctx.clearRect(0, 0, W, H);
     const tmin = -60, tmax = 40;
     const yT = T => T0 + (tmax - T) / (tmax - tmin) * ph;
     const yC = c => T0 + (6 - Math.log10(Math.max(1, c))) / 6 * ph;
-    ctx.font = '11px Menlo, Consolas, monospace'; ctx.textBaseline = 'middle';
+    ctx.font = font(12); ctx.textBaseline = 'middle';
     for (let T = tmin; T <= tmax; T += 20) {
       const y = yT(T);
       ctx.strokeStyle = T === 0 ? '#999' : '#e4e4e4'; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
-      ctx.fillStyle = '#000'; ctx.textAlign = 'right'; ctx.fillText(T, L - 5, y);
+      ctx.fillStyle = '#000'; ctx.textAlign = 'right'; ctx.fillText(num(T), L - 5, y);
     }
     ctx.fillStyle = '#1F5FA0'; ctx.textAlign = 'left';
     const cl = ['1', '10', '100', '10³', '10⁴', '10⁵', '10⁶'];
@@ -689,17 +704,17 @@
   }
 
   function drawPhase() {
-    const ctx = phase.getContext('2d'), W = phase.width, H = phase.height;
+    const [ctx, W, H] = prep(phase);
     const L = 44, R = 14, T0 = 12, B0 = 34, pw = W - L - R, ph = H - T0 - B0;
     ctx.clearRect(0, 0, W, H);
     const tmin = -60, tmax = 40;
     const yT = T => T0 + (tmax - T) / (tmax - tmin) * ph;
     const xC = c => L + Math.log10(Math.max(1, c)) / 6 * pw;
-    ctx.font = '11px Menlo, Consolas, monospace'; ctx.textBaseline = 'middle';
+    ctx.font = font(12); ctx.textBaseline = 'middle';
     for (let T = tmin; T <= tmax; T += 20) {
       const y = yT(T);
       ctx.strokeStyle = T === 0 ? '#999' : '#e4e4e4'; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
-      ctx.fillStyle = '#000'; ctx.textAlign = 'right'; ctx.fillText(T, L - 5, y);
+      ctx.fillStyle = '#000'; ctx.textAlign = 'right'; ctx.fillText(num(T), L - 5, y);
     }
     const cl = ['1', '10', '100', '10³', '10⁴', '10⁵', '10⁶'];
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -726,7 +741,7 @@
     return '#' + [0, 1, 2].map(j => Math.round(parseInt(hex.slice(1 + 2 * j, 3 + 2 * j), 16) * k).toString(16).padStart(2, '0')).join('');
   }
   function drawGlobe() {
-    const ctx = globe.getContext('2d'), W = globe.width, H = globe.height;
+    const [ctx, W, H] = prep(globe);
     const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 12;
     const tilt = 22 * Math.PI / 180, ct = Math.cos(tilt), stl = Math.sin(tilt);
     ctx.clearRect(0, 0, W, H);
@@ -757,7 +772,7 @@
     ctx.restore();
     ctx.strokeStyle = '#000'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
     // equator and ice-line labels
-    ctx.fillStyle = '#000'; ctx.font = '11px Helvetica, Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillStyle = '#000'; ctx.font = font(12); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillText('N', cx - 4, 2);
   }
 
