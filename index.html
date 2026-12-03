@@ -55,6 +55,9 @@
   .row label { flex: 1 1 8rem; }
   .row input[type=range] { flex: 2 1 8rem; min-width: 6rem; }
   .row .val { font-family: Menlo, Consolas, monospace; font-size: 0.85rem; min-width: 5.5rem; text-align: right; }
+  @media (max-width: 600px) { .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 0.5rem; }
+    .row input[type=range] { grid-column: 1 / -1; grid-row: 2; min-width: 0; width: 100%; } .row .val { min-width: 0; }
+    h1 { font-size: 1.3rem; } }
   button { font: inherit; padding: 0.3rem 0.7rem; border: 1px solid #333; background: #fff; color: #000; cursor: pointer; }
   button:hover { background: #eee; }
   button.selected { background: #000; color: #fff; border-color: #000; }
