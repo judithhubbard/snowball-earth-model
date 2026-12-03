@@ -22,7 +22,7 @@ This model calculates how much sunlight land, ocean, and ice absorb or reflect a
 - **Ice–albedo (positive):** more ice → more sunlight reflected → cooler → more ice.
 - **Carbon cycle (negative):** volcanoes add CO₂, which strengthens the greenhouse effect; silicate weathering removes it, faster when warm.
 
-Change the Sun, CO₂, volcanic rate, or continents and watch the ice line respond over time. Drag on the map to redraw coastlines.
+Change the Sun, CO₂, volcanic rate, or continents (drag on the map to redraw coastlines) and watch the ice line respond over time.
 
 Could Earth ice over again today? The Sun is about 6% brighter now than it was 700 million years ago. Try it for yourself.
 
