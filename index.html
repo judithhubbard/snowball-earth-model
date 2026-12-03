@@ -58,6 +58,8 @@
   button.selected { background: #000; color: #fff; border-color: #000; }
   button.selected:hover { background: #333; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tip { color: #2F6496; border-bottom: 1px dotted #9DB7D1; cursor: help; }
+  #tipbox { position: absolute; z-index: 20; display: none; max-width: 280px; background: #fff; color: #000; border: 1px solid #999; box-shadow: 0 2px 6px rgba(0,0,0,0.15); padding: 0.4rem 0.6rem; font-size: 0.8rem; line-height: 1.4; text-transform: none; letter-spacing: normal; }
   .check { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; margin: 0.4rem 0 0.1rem; }
   .btns { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; }
   .note { font-size: 0.8rem; color: var(--muted); }
@@ -74,8 +76,8 @@
   canvas { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
 
   .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem 1rem; margin-bottom: 1rem; }
-  .readouts div { border-top: 2px solid #000; padding-top: 0.3rem; }
-  .readouts .k { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .readouts > div { border-top: 2px solid #000; padding-top: 0.3rem; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0.15rem; }
+  .readouts .k { align-self: end; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
   .readouts .v { font-family: Menlo, Consolas, monospace; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
   .eqs { max-width: 80ch; margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 0.5rem; }
   .eqs p { font-size: 0.9rem; }
@@ -99,8 +101,8 @@
     <div class="btns">
       <button id="btnRun">Pause</button>
     </div>
-    <label class="check"><input type="checkbox" id="adaptive" checked> Adaptive step</label>
-    <div class="row"><label for="speedRange">Step per frame</label><input type="range" id="speedRange" min="0" max="6" step="1" value="0" list="speedTicks"><span class="val" id="stepVal">—</span></div>
+    <label class="check"><input type="checkbox" id="adaptive" checked> <span class="tip" data-tip="adaptive">Adaptive step</span></label>
+    <div class="row"><label for="speedRange"><span class="tip" data-tip="step">Step per frame</span></label><input type="range" id="speedRange" min="0" max="6" step="1" value="0" list="speedTicks"><span class="val" id="stepVal">—</span></div>
     <datalist id="speedTicks"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option></datalist>
     <p class="note">Runs continuously. Stops: 1 yr, 10 yr, 100 yr, 1 kyr, 10 kyr, 100 kyr, 1 Myr.</p>
 
@@ -120,10 +122,10 @@
     </div>
 
     <h2>Adjust</h2>
-    <div class="row"><label for="solar">Solar constant</label><input type="range" id="solar" min="70" max="110" step="0.5" value="100"><span class="val" id="solarVal">100%</span></div>
-    <div class="row"><label for="co2">CO₂</label><input type="range" id="co2" min="0" max="6" step="any" value="2.6232"><span class="val" id="co2Val">420 ppm</span></div>
-    <div class="row"><label for="volc">Volcanic CO₂</label><input type="range" id="volc" min="-0.6" max="0.6" step="0.05" value="0"><span class="val" id="volcVal">1.0 × today</span></div>
-    <div class="row"><label for="basalt">Fresh flood basalt, % of land</label><input type="range" id="basalt" min="0" max="30" step="1" value="0"><span class="val" id="basaltVal">0%</span></div>
+    <div class="row"><label for="solar"><span class="tip" data-tip="solar">Solar constant</span></label><input type="range" id="solar" min="70" max="110" step="0.5" value="100"><span class="val" id="solarVal">100%</span></div>
+    <div class="row"><label for="co2"><span class="tip" data-tip="co2-slider">CO₂</span></label><input type="range" id="co2" min="0" max="6" step="any" value="2.6232"><span class="val" id="co2Val">420 ppm</span></div>
+    <div class="row"><label for="volc"><span class="tip" data-tip="volcanic">Volcanic CO₂</span></label><input type="range" id="volc" min="-0.6" max="0.6" step="0.05" value="0"><span class="val" id="volcVal">1.0 × today</span></div>
+    <div class="row"><label for="basalt"><span class="tip" data-tip="basalt">Fresh flood basalt, % of land</span></label><input type="range" id="basalt" min="0" max="30" step="1" value="0"><span class="val" id="basaltVal">0%</span></div>
     <ul class="note plist" data-text="slider-notes"></ul>
 
     <p class="note" style="margin-top:0.8rem">Continents</p>
@@ -142,14 +144,14 @@
 
   <section>
     <div class="readouts">
-      <div><div class="k">Time</div><div class="v" id="rTime">0 yr</div></div>
-      <div><div class="k">Global mean T</div><div class="v" id="rT">—</div></div>
-      <div><div class="k">CO₂ in air</div><div class="v" id="rCO2">—</div></div>
-      <div><div class="k">Extra CO₂ stored in ocean</div><div class="v" id="rOcean">—</div></div>
-      <div><div class="k">Ice cover</div><div class="v" id="rIce">—</div></div>
-      <div><div class="k">Sea-ice edge N / S</div><div class="v" id="rSea">—</div></div>
-      <div><div class="k">Land-ice edge N / S</div><div class="v" id="rLand">—</div></div>
-      <div><div class="k">Weathering ÷ volcanic</div><div class="v" id="rWV">—</div></div>
+      <div><div class="k"><span class="tip" data-tip="time">Time</span></div><div class="v" id="rTime">0 yr</div></div>
+      <div><div class="k"><span class="tip" data-tip="global-t">Global mean T</span></div><div class="v" id="rT">—</div></div>
+      <div><div class="k"><span class="tip" data-tip="co2-air">CO₂ in air</span></div><div class="v" id="rCO2">—</div></div>
+      <div><div class="k"><span class="tip" data-tip="ocean-co2">CO₂ stored in ocean</span></div><div class="v" id="rOcean">—</div></div>
+      <div><div class="k"><span class="tip" data-tip="ice-cover">Ice cover</span></div><div class="v" id="rIce">—</div></div>
+      <div><div class="k"><span class="tip" data-tip="sea-ice-edge">Sea-ice edge N / S</span></div><div class="v" id="rSea">—</div></div>
+      <div><div class="k"><span class="tip" data-tip="land-ice-edge">Land-ice edge N / S</span></div><div class="v" id="rLand">—</div></div>
+      <div><div class="k"><span class="tip" data-tip="removal-input">CO₂ removal ÷ input</span></div><div class="v" id="rWV">—</div></div>
     </div>
 
     <p class="status" id="status">—</p>
@@ -856,8 +858,33 @@
       else if (el.tagName === 'SECTION' || el.tagName === 'DIV' || el.tagName === 'ASIDE') el.innerHTML = blocks(t);
       else el.innerHTML = inline(t.replace(/\s*\n\s*/g, ' '));
     });
+    setupTips(sec.tips || []);
     const mj = window.MathJax;
     if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(() => mj.typesetPromise());
+  }
+  function setupTips(lines) {
+    const tips = {};
+    lines.forEach(l => { const m = l.match(/^\s*([\w-]+)\s*:\s*(.+)$/); if (m) tips[m[1]] = inline(m[2]); });
+    const box = document.createElement('div'); box.id = 'tipbox'; box.setAttribute('role', 'tooltip'); document.body.appendChild(box);
+    let pinned = null;
+    const show = el => {
+      box.innerHTML = tips[el.dataset.tip]; box.style.display = 'block';
+      const r = el.getBoundingClientRect(), w = box.offsetWidth;
+      box.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - w - 8)) + 'px';
+      box.style.top = (window.scrollY + r.bottom + 6) + 'px';
+    };
+    const hide = () => { box.style.display = 'none'; pinned = null; };
+    document.querySelectorAll('.tip[data-tip]').forEach(el => {
+      if (!tips[el.dataset.tip]) { el.classList.remove('tip'); return; }
+      el.tabIndex = 0;
+      el.addEventListener('mouseenter', () => { if (!pinned) show(el); });
+      el.addEventListener('mouseleave', () => { if (!pinned) hide(); });
+      el.addEventListener('focus', () => show(el));
+      el.addEventListener('blur', () => { if (pinned !== el) hide(); });
+      el.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (pinned === el) hide(); else { show(el); pinned = el; } });
+    });
+    document.addEventListener('click', () => { if (pinned) hide(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') hide(); });
   }
   fetch('text.md', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(render).catch(() => {
     const el = document.querySelector('[data-text="intro"]');

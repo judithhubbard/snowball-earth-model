@@ -9,6 +9,7 @@
 //   **bold**  *italic*
 //   $x_i$            inline math (LaTeX);  \[ ... \]  on its own line = displayed equation
 //   Lines starting with // are notes like this one and are not shown.
+//   tips section: one line per tip, "name: text". The name links it to a word on the page; keep names as they are.
 //
 // Numbers in the scenarios, slider-notes, ice-rules and equations sections describe the code.
 // Changing them here does not change the model.
@@ -99,3 +100,19 @@ Half of the volcanic CO₂ is released under the sea. The ocean holds dissolved 
 With these values CO₂ falls below this model's freezing point of ~190 ppm (with a 94% Sun). Comprehensive climate models freeze at ~100–300 ppm under the same Sun. Ice thresholds are set from present-day observations: sea-ice edges sit at annual mean air temperatures of about −1 to −5 °C, ice-sheet margins near −8 °C; the model uses −1 °C for sea ice, at the warm end of that range, and consequently has somewhat more sea ice than today (edge at ~58° rather than ~62°). One planetary albedo, 0.65, is used for all ice. The exit from the frozen state occurs at ~0.25 bar of CO₂; published estimates range from 0.1 to over 0.3 bar depending on ice albedo and dust. Under full ice cover the model's weathering is zero: there is no exposed rock and, on a frozen planet, almost no rain. Half of volcanic CO₂ enters the ocean rather than the air. With 10% of the ice-covered ocean still exchanging gas through cracks and thin ice, the ocean stays close to equilibrium with the air and simply holds a third of the added carbon, which makes the frozen interval about 1.5× longer than if all volcanic CO₂ went to the air (~16 Myr in the scenario). A perfectly sealed ocean would store the submarine half entirely, doubling the interval and releasing the stored CO₂ when the ice breaks; how leaky the ice was is not known.
 
 Two simplifications affect timing and sensitivity. The ocean here holds half as much CO₂ as the air; the real ocean holds ~50× more carbon, so this model's carbon cycle responds in ~10 kyr rather than hundreds of kyr. With $B = 2.1$ the model warms ~1.9 °C per doubling of CO₂, below the IPCC likely range of 2.5–4 °C.
+
+=== tips ===
+time: Model years since the last restart or scenario change.
+global-t: Annual-mean surface temperature averaged over all latitude bands, weighted by area.
+co2-air: Atmospheric CO₂. Rises with volcanic input, falls with weathering, and exchanges with the ocean.
+ocean-co2: CO₂ held in the ocean beyond equilibrium with the air, given as the ppm it would add to the atmosphere. It builds up under sea ice from submarine volcanism and is released when the ice breaks up.
+ice-cover: Percentage of Earth's surface covered by land ice or sea ice.
+sea-ice-edge: Lowest latitude in each hemisphere where the ocean is mostly ice-covered. "none" means no sea ice.
+land-ice-edge: Lowest latitude in each hemisphere where land is mostly ice-covered. "none" means no land ice.
+removal-input: CO₂ removed by weathering ÷ CO₂ added by volcanoes. Above 1: CO₂ falling. Below 1: CO₂ rising. 1: in balance.
+adaptive: The model takes long steps when little is changing and short steps during rapid change.
+step: Model time per animation frame (about 16 frames per second).
+solar: Brightness of the Sun as a percentage of today. About 94% at 700 Ma and 83% at 2.4 Ga.
+co2-slider: Sets atmospheric CO₂ directly. The carbon cycle continues from the new value.
+volcanic: Volcanic CO₂ input relative to today (1× = 0.044 ppm per year). Half goes to the air, half to the ocean.
+basalt: Fraction of land that is fresh flood basalt, which weathers about 8× faster than average crust and so removes CO₂ faster.
