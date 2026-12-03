@@ -11,7 +11,7 @@
 //   Lines starting with // are notes like this one and are not shown.
 //   tips section: one line per tip, "name: text". The name links it to a word on the page; keep names as they are.
 //
-// Numbers in the scenarios, slider-notes, ice-rules, and equations sections describe the code.
+// Numbers in the scenarios and equations sections and in the tips describe the code.
 // Changing them here does not change the model.
 
 === intro ===
@@ -36,15 +36,6 @@ Could Earth ice over again today? The Sun is about 6% brighter now than it was 7
 === scenarios ===
 - **Modern Earth** — Sun 100% · CO₂ 420 ppm · volcanism 1× · basalt 0% · modern continents
 - **Neoproterozoic** — Sun 94% · CO₂ 420 ppm · volcanism 0.5× · basalt 7% · low-latitude supercontinent
-
-=== slider-notes ===
-- Modern Earth is in balance at 280 ppm
-- Flood basalt provinces: Franklin 1.5% of land, Siberian Traps 5%, CAMP 7%
-
-=== ice-rules ===
-- Sea ice where annual mean T < −1 °C
-- Land ice where annual mean T < −8 °C
-- Albedo: ocean 0.28 · land 0.35 · ice 0.65
 
 === caption-globe ===
 Modern continents are drawn from a coarse 10° map. For other layouts, the land in each band is drawn as one continent; only the fraction of each band that is land matters to the model.
@@ -142,6 +133,6 @@ removal-input: CO₂ removed by weathering ÷ CO₂ added by volcanoes. Above 1:
 adaptive: The model takes long steps when little is changing and short steps during rapid change.
 step: Model time per animation frame (about 16 frames per second).
 solar: Brightness of the Sun as a percentage of today. About 94% at 700 Ma and 83% at 2.4 Ga.
-co2-slider: Sets atmospheric CO₂ directly. The carbon cycle continues from the new value.
+co2-slider: Sets atmospheric CO₂ directly. The carbon cycle continues from the new value. Modern Earth is in balance at 280 ppm.
 volcanic: Volcanic CO₂ input relative to today (1× = 0.044 ppm per year). Half goes to the air, half to the ocean.
-basalt: Fraction of land that is fresh flood basalt, which weathers about 8× faster than average crust and so removes CO₂ faster.
+basalt: Fraction of land that is fresh flood basalt, which weathers about 8× faster than average crust and so removes CO₂ faster. For scale: Franklin 1.5% of land, Siberian Traps 5%, CAMP 7%.

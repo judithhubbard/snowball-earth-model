@@ -47,7 +47,7 @@
   .glac { background: var(--panel); border: 1px solid var(--rule); padding: 0.6rem 0.9rem; font-size: 0.85rem; }
   .glac h2 { margin-top: 0.1rem; }
   .glac ul { padding-left: 1.1rem; margin: 0.3rem 0; } .glac li { margin: 0.3rem 0; }
-  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1.2rem; align-items: start; }
   @media (max-width: 760px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 
   .controls { background: var(--panel); padding: 0.8rem 1rem 1rem; border: 1px solid var(--rule); }
@@ -132,20 +132,16 @@
     <div class="row"><label for="co2"><span class="tip" data-tip="co2-slider">CO₂</span></label><input type="range" id="co2" min="0" max="6" step="any" value="2.6232"><span class="val" id="co2Val">420 ppm</span></div>
     <div class="row"><label for="volc"><span class="tip" data-tip="volcanic">Volcanic CO₂</span></label><input type="range" id="volc" min="-0.6" max="0.6" step="0.05" value="0"><span class="val" id="volcVal">1.0 × today</span></div>
     <div class="row"><label for="basalt"><span class="tip" data-tip="basalt">Fresh flood basalt, % of land</span></label><input type="range" id="basalt" min="0" max="30" step="1" value="0"><span class="val" id="basaltVal">0%</span></div>
-    <ul class="note plist" data-text="slider-notes"></ul>
 
     <p class="note" style="margin-top:0.8rem">Continents</p>
     <div class="btns">
       <button data-preset="modern">Modern</button>
-      <button data-preset="lowlat">Low-latitude supercontinent</button>
-      <button data-preset="highlat">High-latitude continents</button>
-      <button data-preset="south">Southern supercontinent</button>
+      <button data-preset="lowlat">Low-latitude</button>
+      <button data-preset="highlat">High-latitude</button>
+      <button data-preset="south">Southern</button>
       <button data-preset="water">No land</button>
     </div>
     <p class="note">Land: <span id="landVal">—</span>. Drag on the map to edit.</p>
-
-    <h2>Ice rules</h2>
-    <ul class="note plist" data-text="ice-rules"></ul>
   </aside>
 
   <section>
