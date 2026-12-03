@@ -487,7 +487,8 @@
   const speedValue = () => $('adaptive').checked ? 'auto' : String(STEPS[+$('speedRange').value]);
   const syncAuto = () => $('speedRow').classList.toggle('auto', $('adaptive').checked);
   $('adaptive').addEventListener('change', syncAuto); syncAuto();
-  $('speedRange').addEventListener('input', () => { $('adaptive').checked = false; syncAuto(); $('stepVal').textContent = fmtTime(STEPS[+$('speedRange').value]); });
+  let dispLog = null;   // smoothed log10(step) for the slider while adaptive
+  $('speedRange').addEventListener('input', () => { const r = $('speedRange'); if (r.step !== '1') { r.step = '1'; r.value = Math.round(+r.value); } $('adaptive').checked = false; syncAuto(); $('stepVal').textContent = fmtTime(STEPS[+r.value]); });
   let autoDt = 1, lastT = null, lastIce = null, lastCO2 = null;
   function chooseDt() {
     if (speedValue() !== 'auto') return parseFloat(speedValue());
@@ -517,8 +518,13 @@
     } else {
       M.advance(st, years, 2000);
     }
-    $('stepVal').textContent = fmtTime(years);
-    if ($('adaptive').checked) $('speedRange').value = Math.max(0, Math.min(6, Math.round(Math.log10(years))));
+    if ($('adaptive').checked) {
+      // show a smoothed step so the slider glides instead of jumping between stops
+      const lg = Math.max(0, Math.min(6, Math.log10(years)));
+      dispLog = dispLog === null ? lg : dispLog + (lg - dispLog) * 0.15;
+      $('speedRange').step = 'any'; $('speedRange').value = dispLog;
+      $('stepVal').textContent = fmtTime(Math.pow(10, dispLog));
+    } else { dispLog = null; $('stepVal').textContent = fmtTime(years); }
     pushHistory();
     if (!co2Dragging) {
       $('co2').value = Math.log10(st.co2).toFixed(3);
@@ -838,7 +844,7 @@
 // Page text lives in text.md (edit that file, not this one).
 (function () {
   const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  const inline = t => esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
   function blocks(text) {               // paragraphs, ## headings, - bullets, \[ \] equations
     const out = []; let list = null;
     text.split(/\n\s*\n/).forEach(chunk => {

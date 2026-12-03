@@ -6,7 +6,7 @@
 //   blank line       new paragraph
 //   ## Heading       heading
 //   - item           bullet point (in a list section, each "- " line is one item)
-//   **bold**  *italic*
+//   **bold**  *italic*   [link text](https://...)
 //   $x_i$            inline math (LaTeX);  \[ ... \]  on its own line = displayed equation
 //   Lines starting with // are notes like this one and are not shown.
 //   tips section: one line per tip, "name: text". The name links it to a word on the page; keep names as they are.
@@ -111,6 +111,7 @@ Global mean temperature (black, left axis); CO₂ in the air (blue, solid) and d
 
 - No seasons, rainfall, sea-ice motion, or ocean circulation.
 - Only the land fraction in each band matters, not continent shape or longitude.
+- No orbital cycles or ice-sheet growth, so no Pleistocene ice ages. For those, see [Orbital cycles and ice ages](https://judithhubbard.github.io/iceages/).
 - The ocean stores ~100× less carbon than the real ocean, so CO₂ adjusts in ~10 kyr rather than hundreds of kyr.
 
 ## References
